@@ -2,23 +2,23 @@ const validPin = 1234
 
 
 // function to get input values
-function getInputValueNumber(id){
-   const inputField = document.getElementById(id)
-   const inputFieldValue = inputField.value
-   const inputFieldValueNumber = parseInt(inputFieldValue)
+function getInputValueNumber(id) {
+    const inputField = document.getElementById(id)
+    const inputFieldValue = inputField.value
+    const inputFieldValueNumber = parseInt(inputFieldValue)
 
     return inputFieldValueNumber
 }
 
-function getInputValue(id){
+function getInputValue(id) {
     const inputField = document.getElementById(id)
-   const inputFieldValue = inputField.value
-   return inputFieldValue
+    const inputFieldValue = inputField.value
+    return inputFieldValue
 }
 
 
 // function to get innerText
-function getInnerText(id){
+function getInnerText(id) {
     const element = document.getElementById(id)
     const elementValue = element.innerText
     const elementValueNumber = parseInt(elementValue)
@@ -27,9 +27,20 @@ function getInnerText(id){
 }
 
 // function to set innerText
-function setInnerText(value){
+function setInnerText(value) {
     const availableBalanceElement = document.getElementById("available-balance")
     availableBalanceElement.innerText = value
+}
+
+// function to toggle
+function handleToggle(id) {
+    const forms = document.getElementsByClassName('form')
+    // console.log(forms)
+    for (const form of forms) {
+        form.style.display = 'none'
+    }
+    document.getElementById(id).style.display = 'block'
+
 }
 
 //add money feature
@@ -96,13 +107,27 @@ document.getElementById('withdraw-btn')
 
 document.getElementById('add-button')
     .addEventListener('click', function () {
-        document.getElementById('cash-out-parent').style.display = 'none'
-        document.getElementById('add-money-parent').style.display = 'block'
 
+        handleToggle('add-money-parent')
     })
 document.getElementById('cash-out-button')
     .addEventListener('click', function () {
-        document.getElementById('add-money-parent').style.display = 'none'
-        document.getElementById('cash-out-parent').style.display = 'block'
+
+        handleToggle('cash-out-parent')
+
+    })
+
+document.getElementById('transfer-button')
+    .addEventListener('click', function () {
+
+        handleToggle('transfer-money-parent')
+
+
+    })
+document.getElementById('bonus-button')
+    .addEventListener('click', function () {
+
+        handleToggle('get-bonus-parent')
+
 
     })
