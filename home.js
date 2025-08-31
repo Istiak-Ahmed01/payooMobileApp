@@ -35,11 +35,23 @@ function setInnerText(value) {
 // function to toggle
 function handleToggle(id) {
     const forms = document.getElementsByClassName('form')
-    // console.log(forms)
+
     for (const form of forms) {
         form.style.display = 'none'
     }
     document.getElementById(id).style.display = 'block'
+
+}
+
+//function to toggle buttons 
+function handleButtonToggle(id) {
+    const formBtns = document.getElementsByClassName('form-btn')
+    for (const btn of formBtns) {
+        btn.classList.remove("border-[#0874f2]", "bg-[#0874f20d]")
+        btn.classList.add("border-gray-300")
+    }
+    document.getElementById(id).classList.remove("border-gray-300")
+    document.getElementById(id).classList.add("border-[#0874f2]", "bg-[#0874f20d]")
 
 }
 
@@ -109,11 +121,15 @@ document.getElementById('add-button')
     .addEventListener('click', function () {
 
         handleToggle('add-money-parent')
+
+        handleButtonToggle('add-button')
     })
 document.getElementById('cash-out-button')
     .addEventListener('click', function () {
 
         handleToggle('cash-out-parent')
+
+        handleButtonToggle('cash-out-button')
 
     })
 
@@ -122,6 +138,8 @@ document.getElementById('transfer-button')
 
         handleToggle('transfer-money-parent')
 
+        handleButtonToggle('transfer-button')
+
 
     })
 document.getElementById('bonus-button')
@@ -129,5 +147,6 @@ document.getElementById('bonus-button')
 
         handleToggle('get-bonus-parent')
 
+        handleButtonToggle('bonus-button')
 
     })
