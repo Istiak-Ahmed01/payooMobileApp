@@ -1,14 +1,24 @@
 const validPin = 1234
 
+
+// function to get input values
+function getInputValueNumber(id){
+   const inputField = document.getElementById(id)
+   const inputFieldValue = inputField.value
+   const inputFieldValueNumber = parseInt(inputFieldValue)
+
+    return inputFieldValueNumber
+}
+
 //add money feature
 document.getElementById('add-money-btn')
     .addEventListener('click', function (e) {
         e.preventDefault()
         const bank = document.getElementById('bank').value
         const accountNumber = document.getElementById('account-number').value
-        const amount = parseInt(document.getElementById('add-amount').value)
+        const amount = getInputValueNumber('add-amount')
 
-        const pin = parseInt(document.getElementById('add-pin').value)
+        const pin = getInputValueNumber('add-pin')
         // console.log(bank, accountNumber, amount, pin)
 
         if (accountNumber.length < 11) {
@@ -23,7 +33,7 @@ document.getElementById('add-money-btn')
 
 
 
-        const availableBalance = parseInt(document.getElementById('available-balance').innerText)
+        const availableBalance = getInputValueNumber('available-balance')
 
 
         const totalNewAvailableBalance = amount + availableBalance
@@ -37,7 +47,7 @@ document.getElementById('withdraw-btn')
     .addEventListener('click', function (e) {
         e.preventDefault()
         const agentNumber = document.getElementById('agent-number').value
-        const pin = parseInt(document.getElementById('cashout-pin').value)
+        const pin = getInputValueNumber('cashout-pin')
 
         if (agentNumber.length < 11) {
             alert("Please provide valid account number!")
@@ -48,8 +58,8 @@ document.getElementById('withdraw-btn')
             alert("please provide valid pin number")
             return
         }
-        const amount = parseInt(document.getElementById('withdraw-amount').value)
-        const availableBalance = parseInt(document.getElementById('available-balance').innerText)
+        const amount = getInputValueNumber('withdraw-amount')
+        const availableBalance = getInputValueNumber('available-balance')
 
         const totalNewAvailableBalance = availableBalance - amount
 
