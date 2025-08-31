@@ -15,7 +15,7 @@ addEventListener('click',function(e){
     if(mobileNumberValueConverted === mobileNumber && pinNumberValueConverted === pinNumber){
         window.location.href = "./home.html"
     }else{
-        console.log('invalid credensials')
+        alert('invalid credensials')
     }
 
 })
