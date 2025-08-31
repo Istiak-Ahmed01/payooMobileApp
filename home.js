@@ -10,11 +10,33 @@ function getInputValueNumber(id){
     return inputFieldValueNumber
 }
 
+function getInputValue(id){
+    const inputField = document.getElementById(id)
+   const inputFieldValue = inputField.value
+   return inputFieldValue
+}
+
+
+// function to get innerText
+function getInnerText(id){
+    const element = document.getElementById(id)
+    const elementValue = element.innerText
+    const elementValueNumber = parseInt(elementValue)
+    return elementValueNumber
+
+}
+
+// function to set innerText
+function setInnerText(value){
+    const availableBalanceElement = document.getElementById("available-balance")
+    availableBalanceElement.innerText = value
+}
+
 //add money feature
 document.getElementById('add-money-btn')
     .addEventListener('click', function (e) {
         e.preventDefault()
-        const bank = document.getElementById('bank').value
+        const bank = getInputValue('bank')
         const accountNumber = document.getElementById('account-number').value
         const amount = getInputValueNumber('add-amount')
 
@@ -33,12 +55,13 @@ document.getElementById('add-money-btn')
 
 
 
-        const availableBalance = getInputValueNumber('available-balance')
+        const availableBalance = getInnerText('available-balance')
 
 
         const totalNewAvailableBalance = amount + availableBalance
 
-        document.getElementById('available-balance').innerText = totalNewAvailableBalance
+
+        setInnerText(totalNewAvailableBalance)
     })
 
 
@@ -59,12 +82,11 @@ document.getElementById('withdraw-btn')
             return
         }
         const amount = getInputValueNumber('withdraw-amount')
-        const availableBalance = getInputValueNumber('available-balance')
+        const availableBalance = getInnerText('available-balance')
 
         const totalNewAvailableBalance = availableBalance - amount
 
-        document.getElementById('available-balance').innerText = totalNewAvailableBalance
-
+        setInnerText(totalNewAvailableBalance)
 
     })
 
